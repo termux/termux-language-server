@@ -2,7 +2,6 @@ r"""Portage
 ===========
 """
 
-import re
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -43,8 +42,14 @@ class PortageSearcher(PackageSearcher):
         r"""Wrap dep_getkey(), which doesn't support whitespaces and incomplete
         package name, such as dev-lua/LuaBitOp[${LUA_USEDEP}]
         """
-        m = re.search(r"\(([^)]*)\)", name)
-        name = m.group(1).strip() if m else name.partition("[")[0].strip()
+        names = [
+            part.partition("[")[0].strip()
+            for part in name.split()
+            if "/" in part
+        ]
+        # TODO: many package names
+        # test? ( dev-cmake/cpm-cmake dev-libs/libfmt )
+        name = names[0]
         try:
             return dep_getkey(name)
         except InvalidAtom:
