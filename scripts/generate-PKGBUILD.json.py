@@ -110,7 +110,6 @@ for index, close_index in zip(indices, close_indices, strict=False):
                 {
                     "type": "array",
                     "items": {"type": "string"},
-                    "uniqueItems": True,
                 },
                 {"type": "string"},
             ]
@@ -120,7 +119,6 @@ for index, close_index in zip(indices, close_indices, strict=False):
             schemas[filetype][properties_name][name] |= {
                 "type": "array",
                 "items": {"type": "string"},
-                "uniqueItems": True,
             }
         elif kind == "Function":
             # Each split package uses a corresponding packaging function
@@ -145,9 +143,6 @@ schemas["PKGBUILD"]["properties"]["arch"]["items"]["enum"] = [
 ]
 schemas["PKGBUILD"]["properties"]["url"]["format"] = "uri"
 del schemas["PKGBUILD"]["properties"]["pkgver"]["type"]
-for name in schemas["PKGBUILD"]["properties"]:
-    if name.endswith("sums"):
-        del schemas["PKGBUILD"]["properties"][name]["uniqueItems"]
 schemas["PKGBUILD"]["properties"]["pkgver"] |= {
     "oneOf": [{"type": "string"}, {"const": 0}]
 }
@@ -166,7 +161,6 @@ for tr in soup.find_all("tr")[1:]:
     if kind == "array":
         schemas["PKGBUILD"]["properties"][name] |= {
             "items": {"type": "string"},
-            "uniqueItems": True,
         }
     elif kind == "object":
         schemas["PKGBUILD"]["properties"][name] |= {"properties": {}}
