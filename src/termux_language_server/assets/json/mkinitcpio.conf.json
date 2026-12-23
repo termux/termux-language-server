@@ -1,0 +1,84 @@
+{
+  "$id": "https://github.com/termux/termux-language-server/blob/main/src/termux_language_server/assets/json/mkinitcpio.conf.json",
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$comment": "Based on `/etc/mkinitcpio.conf`.",
+  "type": "object",
+  "properties": {
+    "MODULES": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "uniqueItems": true,
+      "description": "Kernel modules to load before any boot hooks run. Advanced users may specify all system modules here."
+    },
+    "BINARIES": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "uniqueItems": true,
+      "description": "Additional binaries to include in the CPIO image. This is run last, so it may be used to override the actual binaries included by a given hook."
+    },
+    "FILES": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "uniqueItems": true,
+      "description": "Additional files to include in the CPIO image as-is, without dependency parsing."
+    },
+    "HOOKS": {
+      "type": "array",
+      "default": [
+        "base",
+        "systemd",
+        "autodetect",
+        "microcode",
+        "modconf",
+        "kms",
+        "keyboard",
+        "sd-vconsole",
+        "block",
+        "filesystems",
+        "fsck"
+      ],
+      "items": {
+        "type": "string"
+      },
+      "uniqueItems": true,
+      "description": "Hooks to add to the image. Order is important. The `base` hook is required unless you know precisely what you are doing; `udev` is required for automatic module loading; `filesystems` is required unless filesystem modules are specified in MODULES."
+    },
+    "COMPRESSION": {
+      "type": "string",
+      "default": "zstd",
+      "enum": [
+        "cat",
+        "zstd",
+        "gzip",
+        "bzip2",
+        "lzma",
+        "xz",
+        "lzop",
+        "lz4"
+      ],
+      "description": "Compression used for the initramfs image. The default is zstd for Linux 5.9 and newer, and gzip for older Linux versions. Use `cat` to create an uncompressed image."
+    },
+    "COMPRESSION_OPTIONS": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Additional options for the compressor."
+    },
+    "MODULES_DECOMPRESS": {
+      "type": "string",
+      "default": "no",
+      "enum": [
+        "yes",
+        "no"
+      ],
+      "description": "Whether to decompress loadable kernel modules and their firmware during initramfs creation. Enabling this can reduce image size with high compression at the expense of increased RAM usage during early boot."
+    }
+  }
+}

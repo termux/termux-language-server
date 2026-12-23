@@ -54,6 +54,14 @@ Language server for some specific bash scripts:
   - [`APKBUILD`](https://wiki.alpinelinux.org/wiki/APKBUILD_Reference)
 - Debian/Ubuntu
   - [`devscripts.conf` and `.devscripts`](https://manpages.ubuntu.com/manpages/bionic/man5/devscripts.conf.5.html)
+
+And some tools using bash as configuration language:
+
+- Grub
+  - [`/etc/default/grub`](https://www.gnu.org/software/grub/manual/grub/html_node/Simple-configuration.html)
+  - [`/etc/default/grub-btrfs/config`](https://github.com/Antynea/grub-btrfs)
+- mkinitcpio
+  - [`/etc/mkinitcpio.conf`](https://man.archlinux.org/man/mkinitcpio.conf.5.en)
 - zsh
   - [`*.mdd`](https://github.com/zsh-users/zsh/blob/57248b88830ce56adc243a40c7773fb3825cab34/Etc/zsh-development-guide#L285-L288)
 

@@ -56,10 +56,14 @@ class TermuxLanguageServer(TreeSitterLanguageServer):
             self.linters += (NamcapLinter(),)
 
     def schema_getter(self, path: str):
-        if os.path.basename(os.path.dirname(path)) == "make.conf":
+        basename = os.path.basename(path)
+        dirname = os.path.basename(os.path.dirname(path))
+        if dirname == "make.conf":
             return self.schemas.get("make.conf")
-        if os.path.basename(path) == ".devscripts":
+        if basename == ".devscripts":
             return self.schemas.get("devscripts.conf")
+        if dirname == "grub-btrfs":
+            return self.schemas.get("grub-btrfs")
         name = PackageSearcher.get_filetype(path, self.schemas)
         return self.schemas.get(name)
 

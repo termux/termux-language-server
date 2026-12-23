@@ -1,0 +1,227 @@
+{
+  "$id": "https://github.com/termux/termux-language-server/blob/main/src/termux_language_server/assets/json/grub-btrfs.json",
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$comment": "Based on `/etc/default/grub-btrfs/config`.",
+  "type": "object",
+  "properties": {
+    "GRUB_BTRFS_VERSION": {
+      "type": "string",
+      "description": "Version of grub-btrfs."
+    },
+    "GRUB_BTRFS_DISABLE": {
+      "type": "string",
+      "default": "false",
+      "enum": [
+        "true",
+        "false"
+      ],
+      "description": "Disable grub-btrfs."
+    },
+    "GRUB_BTRFS_SUBMENUNAME": {
+      "type": "string",
+      "default": "Use distribution information from /etc/os-release.",
+      "description": "Name appearing in the Grub menu."
+    },
+    "GRUB_BTRFS_TITLE_FORMAT": {
+      "type": "array",
+      "default": [
+        "date",
+        "snapshot",
+        "type",
+        "description"
+      ],
+      "items": {
+        "type": "string"
+      },
+      "uniqueItems": true,
+      "description": "Custom title. Shows/Hides \"date\" \"snapshot\" \"type\" \"description\" in the Grub menu, custom order available."
+    },
+    "GRUB_BTRFS_LIMIT": {
+      "type": "string",
+      "default": "50",
+      "description": "Limit the number of snapshots populated in the GRUB menu."
+    },
+    "GRUB_BTRFS_SUBVOLUME_SORT": {
+      "type": "string",
+      "default": "-rootid",
+      "description": "Sort the found subvolumes by \"ogeneration\" or \"generation\" or \"path\" or \"rootid\". \"-rootid\" means list snapshot by new ones first. See Sorting section at https://btrfs.wiki.kernel.org/index.php/Manpage/btrfs-subvolume#SUBCOMMAND."
+    },
+    "GRUB_BTRFS_SHOW_SNAPSHOTS_FOUND": {
+      "type": "string",
+      "default": "true",
+      "enum": [
+        "true",
+        "false"
+      ],
+      "description": "Show snapshots found during run \"grub-mkconfig\"."
+    },
+    "GRUB_BTRFS_SHOW_TOTAL_SNAPSHOTS_FOUND": {
+      "type": "string",
+      "default": "true",
+      "enum": [
+        "true",
+        "false"
+      ],
+      "description": "Show total of snapshots found during run \"grub-mkconfig\"."
+    },
+    "GRUB_BTRFS_NKERNEL": {
+      "type": "array",
+      "default": [
+        ""
+      ],
+      "items": {
+        "type": "string"
+      },
+      "uniqueItems": true,
+      "description": "By default, \"grub-btrfs\" automatically detects most existing kernels. If you have one or more custom kernels, you can add them here."
+    },
+    "GRUB_BTRFS_NINIT": {
+      "type": "array",
+      "default": [
+        ""
+      ],
+      "items": {
+        "type": "string"
+      },
+      "uniqueItems": true,
+      "description": "By default, \"grub-btrfs\" automatically detects most existing initramfs. If you have one or more custom initramfs, you can add them here."
+    },
+    "GRUB_BTRFS_CUSTOM_MICROCODE": {
+      "type": "array",
+      "default": [
+        ""
+      ],
+      "items": {
+        "type": "string"
+      },
+      "uniqueItems": true,
+      "description": "By default, \"grub-btrfs\" automatically detects most existing microcodes. If you have one or more custom microcodes, you can add them here."
+    },
+    "GRUB_BTRFS_SNAPSHOT_KERNEL_PARAMETERS": {
+      "type": "string",
+      "default": "",
+      "description": "Additional kernel command line parameters that should be passed to the kernel when booting a snapshot. For dracut based distros this could be useful to pass \"rd.live.overlay.overlayfs=1\" or \"rd.live.overlay.readonly=1\" to the Kernel for booting snapshots read only."
+    },
+    "GRUB_BTRFS_ROOTFLAGS": {
+      "type": "string",
+      "default": "",
+      "description": "Comma separated mount options to be used when booting a snapshot. They can be defined here as well as in the \"/\" line inside the respective snapshots' \"/etc/fstab\" files. Mount options found in both places are combined, and this variable takes priority over `fstab` entries. Do NOT include \"subvol=...\" or \"subvolid=...\" here."
+    },
+    "GRUB_BTRFS_IGNORE_SPECIFIC_PATH": {
+      "type": "array",
+      "default": [
+        "@"
+      ],
+      "items": {
+        "type": "string"
+      },
+      "uniqueItems": true,
+      "description": "Ignore specific path during run \"grub-mkconfig\". Only exact paths are ignored. For example, if `specific path` = @, only `@` snapshot will be ignored."
+    },
+    "GRUB_BTRFS_IGNORE_PREFIX_PATH": {
+      "type": "array",
+      "default": [
+        "var/lib/docker",
+        "@var/lib/docker",
+        "@/var/lib/docker",
+        "var/lib/containers",
+        "@var/lib/containers",
+        "@/var/lib/containers"
+      ],
+      "items": {
+        "type": "string"
+      },
+      "uniqueItems": true,
+      "description": "Ignore prefix path during run \"grub-mkconfig\". Any path starting with the specified string will be ignored. For example, if `prefix path` = @, all snapshots beginning with \"@/...\" will be ignored."
+    },
+    "GRUB_BTRFS_IGNORE_SNAPSHOT_TYPE": {
+      "type": "array",
+      "default": [
+        ""
+      ],
+      "items": {
+        "type": "string"
+      },
+      "uniqueItems": true,
+      "description": "Ignore specific type/tag of snapshot during run \"grub-mkconfig\". For snapper: Type = single, pre, post. For Timeshift: Tag = boot, ondemand, hourly, daily, weekly, monthly. For yabsnap: Trigger = S, I, U."
+    },
+    "GRUB_BTRFS_IGNORE_SNAPSHOT_DESCRIPTION": {
+      "type": "array",
+      "default": [
+        ""
+      ],
+      "items": {
+        "type": "string"
+      },
+      "uniqueItems": true,
+      "description": "Ignore specific description of snapshot during run \"grub-mkconfig\". For example: timeline."
+    },
+    "GRUB_BTRFS_OVERRIDE_BOOT_PARTITION_DETECTION": {
+      "type": "string",
+      "default": "false",
+      "enum": [
+        "true",
+        "false"
+      ],
+      "description": "By default, \"grub-btrfs\" automatically detects your boot partition, either located at the system root or on a separate partition or in a subvolume. Change to \"true\" if your boot partition isn't detected as separate."
+    },
+    "GRUB_BTRFS_GRUB_DIRNAME": {
+      "type": "string",
+      "default": "/boot/grub",
+      "description": "Location of the folder containing the \"grub.cfg\" file. Might be grub2 on some systems."
+    },
+    "GRUB_BTRFS_BOOT_DIRNAME": {
+      "type": "string",
+      "default": "/boot",
+      "description": "Location of kernels/initramfs/microcode. Used by \"grub-btrfs\" to detect the boot partition and the location of kernels/initramfs/microcodes."
+    },
+    "GRUB_BTRFS_GBTRFS_DIRNAME": {
+      "type": "string",
+      "default": "$GRUB_BTRFS_GRUB_DIRNAME",
+      "description": "Location where grub-btrfs.cfg should be saved. Some distributions (like OpenSuSE) store those files at the snapshot directory instead of boot. Be aware that this directory must be available for grub during startup of the system."
+    },
+    "GRUB_BTRFS_GBTRFS_SEARCH_DIRNAME": {
+      "type": "string",
+      "default": "${prefix}",
+      "description": "Location of the directory where Grub searches for the grub-btrfs.cfg file. Some distributions (like OpenSuSE) store those files at the snapshot directory instead of boot. Be aware that this directory must be available for grub during startup of the system. If variables of grub are used here (like ${prefix}) they need to be escaped with `\\` before the `$`."
+    },
+    "GRUB_BTRFS_MKCONFIG": {
+      "type": "string",
+      "default": "grub-mkconfig",
+      "description": "Name/path of grub-mkconfig command, used by \"grub-btrfs.service\". Might be 'grub2-mkconfig' on some systems (Fedora ...). You can use only name or full path."
+    },
+    "GRUB_BTRFS_SCRIPT_CHECK": {
+      "type": "string",
+      "default": "grub-script-check",
+      "description": "Name of grub-script-check command, used by \"grub-btrfs\". Might be 'grub2-script-check' on some systems (Fedora ...)."
+    },
+    "GRUB_BTRFS_MKCONFIG_LIB": {
+      "type": "string",
+      "default": "/usr/share/grub/grub-mkconfig_lib",
+      "description": "Path of grub-mkconfig_lib file, used by \"grub-btrfs\". Might be '/usr/share/grub2/grub-mkconfig_lib' on some systems (OpenSuse ...)."
+    },
+    "GRUB_BTRFS_PROTECTION_AUTHORIZED_USERS": {
+      "type": "string",
+      "default": "",
+      "description": "Password protection management for submenu,snapshots. Refer to the Grub documentation at https://www.gnu.org/software/grub/manual/grub/grub.html#Authentication-and-authorisation. Add authorized usernames separated by comma (foo,bar). When Grub's password protection is enabled, the superuser is authorized by default, so it isn't necessary to add it."
+    },
+    "GRUB_BTRFS_DISABLE_PROTECTION_SUBMENU": {
+      "type": "string",
+      "default": "false",
+      "enum": [
+        "true",
+        "false"
+      ],
+      "description": "Disable authentication support for submenu of Grub-btrfs only (--unrestricted). This doesn't work if GRUB_BTRFS_PROTECTION_AUTHORIZED_USERS isn't empty."
+    },
+    "GRUB_BTRFS_ENABLE_CRYPTODISK": {
+      "type": "string",
+      "default": "false",
+      "enum": [
+        "true",
+        "false"
+      ],
+      "description": "Enable booting from snapshots stored on LUKS encrypted devices."
+    }
+  }
+}

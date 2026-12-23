@@ -1,0 +1,142 @@
+{
+  "$id": "https://github.com/termux/termux-language-server/blob/main/src/termux_language_server/assets/json/grub.json",
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$comment": "Based on `/etc/default/grub`.",
+  "type": "object",
+  "properties": {
+    "GRUB_DEFAULT": {
+      "type": "string",
+      "default": "0",
+      "description": "The default menu entry."
+    },
+    "GRUB_TIMEOUT": {
+      "type": "string",
+      "default": "5",
+      "description": "The time, in seconds, to wait before booting the default entry."
+    },
+    "GRUB_DISTRIBUTOR": {
+      "type": "string",
+      "default": "Arch",
+      "description": "The distributor name used when generating the GRUB configuration."
+    },
+    "GRUB_CMDLINE_LINUX_DEFAULT": {
+      "type": "string",
+      "default": "loglevel=3 quiet",
+      "description": "Default kernel command-line arguments."
+    },
+    "GRUB_CMDLINE_LINUX": {
+      "type": "string",
+      "description": "Additional kernel command-line arguments."
+    },
+    "GRUB_PRELOAD_MODULES": {
+      "type": "string",
+      "default": "part_gpt part_msdos",
+      "description": "Preload both GPT and MBR modules so that they are not missed."
+    },
+    "GRUB_ENABLE_CRYPTODISK": {
+      "type": "string",
+      "default": "n",
+      "enum": [
+        "y",
+        "n"
+      ],
+      "description": "Uncomment to enable booting from LUKS encrypted devices."
+    },
+    "GRUB_TIMEOUT_STYLE": {
+      "type": "string",
+      "default": "menu",
+      "enum": [
+        "menu",
+        "countdown",
+        "hidden"
+      ],
+      "description": "Set to 'countdown' or 'hidden' to change timeout behavior, press ESC key to display menu."
+    },
+    "GRUB_TERMINAL_INPUT": {
+      "type": "string",
+      "default": "console",
+      "description": "Uncomment to use basic console."
+    },
+    "GRUB_TERMINAL_OUTPUT": {
+      "type": "string",
+      "default": "console",
+      "description": "Uncomment to disable graphical terminal."
+    },
+    "GRUB_GFXMODE": {
+      "type": "string",
+      "default": "auto",
+      "description": "The resolution used on graphical terminal. Note that you can use only modes which your graphic card supports via VBE; you can see them in real GRUB with the command `videoinfo'."
+    },
+    "GRUB_GFXPAYLOAD_LINUX": {
+      "type": "string",
+      "default": "keep",
+      "description": "Uncomment to allow the kernel use the same resolution used by grub."
+    },
+    "GRUB_DISABLE_LINUX_UUID": {
+      "type": "string",
+      "default": "false",
+      "enum": [
+        "true",
+        "false"
+      ],
+      "description": "Uncomment if you want GRUB to pass to the Linux kernel the old parameter format \"root=/dev/xxx\" instead of \"root=/dev/disk/by-uuid/xxx\"."
+    },
+    "GRUB_DISABLE_RECOVERY": {
+      "type": "string",
+      "default": "false",
+      "enum": [
+        "true",
+        "false"
+      ],
+      "description": "Uncomment to disable generation of recovery mode menu entries."
+    },
+    "GRUB_COLOR_NORMAL": {
+      "type": "string",
+      "description": "Uncomment and set to the desired menu colors. Used by normal and wallpaper modes only. Entries specified as foreground/background."
+    },
+    "GRUB_COLOR_HIGHLIGHT": {
+      "type": "string",
+      "description": "Uncomment and set to the desired menu colors. Used by normal and wallpaper modes only. Entries specified as foreground/background."
+    },
+    "GRUB_BACKGROUND": {
+      "type": "string",
+      "description": "Uncomment one of them for the gfx desired, an image background or a gfxtheme."
+    },
+    "GRUB_THEME": {
+      "type": "string",
+      "description": "Uncomment one of them for the gfx desired, an image background or a gfxtheme."
+    },
+    "GRUB_INIT_TUNE": {
+      "type": "string",
+      "default": "480 440 1",
+      "description": "Uncomment to get a beep at GRUB start."
+    },
+    "GRUB_SAVEDEFAULT": {
+      "type": "string",
+      "default": "false",
+      "enum": [
+        "true",
+        "false"
+      ],
+      "description": "Uncomment to make GRUB remember the last selection. This requires setting 'GRUB_DEFAULT=saved' above."
+    },
+    "GRUB_DISABLE_SUBMENU": {
+      "type": "string",
+      "default": "n",
+      "enum": [
+        "y",
+        "n"
+      ],
+      "description": "Uncomment to disable submenus in boot menu."
+    },
+    "GRUB_DISABLE_OS_PROBER": {
+      "type": "string",
+      "default": "false",
+      "enum": [
+        "true",
+        "false"
+      ],
+      "description": "Probing for other operating systems is disabled for security reasons. Read documentation on GRUB_DISABLE_OS_PROBER, if still want to enable this functionality install os-prober and uncomment to detect and include other operating systems."
+    }
+  }
+}
