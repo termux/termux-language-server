@@ -1,11 +1,11 @@
 [project]
 name = "termux-language-server"
-version = "0.1.18"
+version = "0.1.19"
 description = "language server for PKGBUILD/ebuild/APKBUILD/build.sh/..."
 readme = "README.md"
 requires-python = ">=3.10"
 license = "GPL-3.0-or-later"
-authors = [{ name = "Wu, Zhenyu", email = "wuzhenyu@ustc.edu" }]
+authors = [{ name = "Wu Zhenyu", email = "wuzhenyu@ustc.edu" }]
 keywords = ["json schema", "language server", "tree sitter"]
 dependencies = [
   "fqdn>=1.5.1",

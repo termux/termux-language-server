@@ -36,7 +36,7 @@
 [![pypi/implementation](https://shields.io/pypi/implementation/termux-language-server)](https://pypi.org/project/termux-language-server/#files)
 [![pypi/pyversions](https://shields.io/pypi/pyversions/termux-language-server)](https://pypi.org/project/termux-language-server/#files)
 
-Language server for some specific bash scripts:
+Language server for some specific bash scripts. Such as package build scripts:
 
 - Android [Termux](https://termux.dev)
   - [`build.sh`](https://github.com/termux/termux-packages/wiki/Creating-new-package)
@@ -52,12 +52,13 @@ Language server for some specific bash scripts:
   - [`color.map`](https://dev.gentoo.org/~zmedico/portage/doc/man/color.map.5.html)
 - [Alpine](https://alpinelinux.org)
   - [`APKBUILD`](https://wiki.alpinelinux.org/wiki/APKBUILD_Reference)
-- Debian/Ubuntu
-  - [`devscripts.conf` and `.devscripts`](https://manpages.ubuntu.com/manpages/bionic/man5/devscripts.conf.5.html)
 
-And some tools using bash as configuration language:
+And configuration files:
 
-- Grub
+- devscripts
+  - [`/etc/devscripts.conf`](https://manpages.ubuntu.com/manpages/bionic/man5/devscripts.conf.5.html)
+  - `~/.devscripts`
+- grub
   - [`/etc/default/grub`](https://www.gnu.org/software/grub/manual/grub/html_node/Simple-configuration.html)
   - [`/etc/default/grub-btrfs/config`](https://github.com/Antynea/grub-btrfs)
 - mkinitcpio
@@ -65,17 +66,22 @@ And some tools using bash as configuration language:
 - zsh
   - [`*.mdd`](https://github.com/zsh-users/zsh/blob/57248b88830ce56adc243a40c7773fb3825cab34/Etc/zsh-development-guide#L285-L288)
 
-A completion for [bash-language-server](https://github.com/bash-lsp/bash-language-server).
-
-Extra features:
+## Features
 
 - complete package names
   - [x] `PKGBUILD`: by [pyalpm](https://github.com/ornitorrincos/pyalpm)
   - [x] `ebuild`: by [portage](https://wiki.gentoo.org/wiki/Portage)
   - [ ] `build.sh`: by [apt](https://pypi.org/project/apt/)
-  - [ ] `APKBUILD`: by [apk](https://github.com/alpinelinux/apk-tools/tree/master/python)
+  - [ ] `APKBUILD`: by
+    [apk](https://github.com/alpinelinux/apk-tools/tree/master/python)
 - linter
   - [x] `PKGBUILD`: by [namcap](https://wiki.archlinux.org/title/Namcap)
+
+## Related Projects
+
+- [bash-language-server](https://github.com/bash-lsp/bash-language-server):
+  a fully-featured language server for bash that can be used in conjunction with
+  the current project.
 
 ## Screenshots
 
@@ -103,10 +109,10 @@ Extra features:
 
 ![APKBUILD](https://github.com/user-attachments/assets/8736c4fc-e7ea-4ec6-bb43-08b257874a74)
 
-### Debian
+### devscripts
 
 ![devscripts](https://github.com/user-attachments/assets/2fd8cae3-0140-4463-9285-8f910cfee083)
 
-### Zsh
+### zsh
 
 ![mdd](https://github.com/user-attachments/assets/2d4a8624-f11e-4a4e-94d1-4ae43edf0aa4)
