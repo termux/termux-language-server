@@ -45,12 +45,14 @@ jobs:
         if: "! startsWith(github.ref, 'refs/tags/')"
         with:
           path: |
-            dist/*
+            dist/*.whl
+            dist/*.tar.gz
       - uses: softprops/action-gh-release@v3
         if: startsWith(github.ref, 'refs/tags/')
         with:
           files: |
-            dist/*
+            dist/*.whl
+            dist/*.tar.gz
 
   deploy-aur:
     needs: build
